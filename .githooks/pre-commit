@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+VENV=".venv/bin"
+
+if [[ ! -d "$VENV" ]]; then
+    echo "error: .venv not found — run 'uv sync --extra dev' first"
+    exit 1
+fi
+
+echo "▶ Checking format..."
+"$VENV/ruff" format --check src/ tests/ || {
+    echo "  Fix with: ruff format src/ tests/"
+    exit 1
+}
+
+echo "▶ Linting..."
+"$VENV/ruff" check src/ tests/ || {
+    echo "  Fix with: ruff check --fix src/ tests/"
+    exit 1
+}
+
+echo "▶ Running tests..."
+"$VENV/pytest" tests/ -q
+
+echo "✓ All checks passed"

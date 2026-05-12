@@ -10,3 +10,25 @@ dependencies=[
     "weasyprint>=68.1",
     "yaspin>=3.4.0",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.15"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# These files contain long prose strings that should not be wrapped or reformatted
+"src/prompts.py" = ["E501"]
+"src/templates.py" = ["E501"]
+
+[tool.ruff.format]
+# Exclude prose/template files to prevent ruff from mangling string content
+exclude = ["src/prompts.py", "src/templates.py"]

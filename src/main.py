@@ -1,4 +1,3 @@
-import sys
 from pathlib import Path
 
 import pyperclip
@@ -8,10 +7,9 @@ from yaspin import yaspin
 
 load_dotenv()
 
-from src.ai import rank_job, generate_cover_letter
-from src.renderer import markdown_to_pdf, open_file, prettier_lists
-from src.templates import RANKING_REPORT_TEMPLATE
-
+from src.ai import generate_cover_letter, rank_job  # noqa: E402
+from src.renderer import markdown_to_pdf, open_file, prettier_lists  # noqa: E402
+from src.templates import RANKING_REPORT_TEMPLATE  # noqa: E402
 
 RESUME = Path("resume.md")
 COVER_LETTER_PATH = Path.home() / "Desktop" / "Cover Letters"
@@ -28,10 +26,7 @@ def run():
     resume = _resume()
 
     with yaspin(text="Ranking..."):
-        ranking = rank_job(
-            resume=resume,
-            job_posting=job_posting
-        )
+        ranking = rank_job(resume=resume, job_posting=job_posting)
 
         report = RANKING_REPORT_TEMPLATE.format(
             company=ranking.company,
@@ -45,16 +40,14 @@ def run():
 
     rendered_report_path = markdown_to_pdf(report)
     open_file(rendered_report_path)
-    
+
     should_proceed = input("\nGenerate Coverletter?: [Y\\n] ") or "y"
     if should_proceed.lower() != "y":
         return
 
     with yaspin(text="Generating..."):
         cover_letter = generate_cover_letter(
-            resume=resume,
-            job_posting=job_posting,
-            fit_result=ranking
+            resume=resume, job_posting=job_posting, fit_result=ranking
         )
 
     cover_letter_path = COVER_LETTER_PATH / f"{ranking.company}-{ranking.role}.pdf"

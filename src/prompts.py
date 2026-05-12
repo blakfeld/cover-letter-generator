@@ -15,7 +15,7 @@ Job posting:
 Return a structured evaluation.
 """
 
-COVER_LETTER_PROMPT= """
+COVER_LETTER_PROMPT = """
 You are helping a senior/staff software engineer write a short application note or cover letter.
 
 Write a concise, human-sounding note tailored to this job.

@@ -1,5 +1,7 @@
 # job-tool
 
+[![CI](https://github.com/blakfeld/cover-letter-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/blakfeld/cover-letter-generator/actions/workflows/ci.yml)
+
 A command-line tool that reads a job posting from your clipboard, scores it against your resume, and optionally writes a tailored cover letter — all powered by OpenAI.
 
 **What it does:**

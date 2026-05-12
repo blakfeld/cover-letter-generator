@@ -28,7 +28,7 @@ Rules:
 - Keep it confident but low-bullshit.
 - Use plain language.
 - Should begin with "Dear Hiring Manager,"
-- Should end with a Sign off including my name - "Corwin Brown"
+- Should end with a Sign off including my name - "{candidate_name}"
 
 Candidate resume:
 {resume}

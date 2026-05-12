@@ -46,6 +46,7 @@ class TestCoverLetterPrompt:
             resume="My resume",
             job_posting="Job description",
             fit_result=self._sample_fit(),
+            candidate_name="Test User",
         )
         assert "My resume" in result
         assert "Job description" in result
@@ -55,10 +56,11 @@ class TestCoverLetterPrompt:
             "resume",
             "job_posting",
             "fit_result",
+            "candidate_name",
         }
 
-    def test_instructs_sign_off_with_name(self):
-        assert "Corwin Brown" in COVER_LETTER_PROMPT
+    def test_instructs_sign_off_with_name_placeholder(self):
+        assert "{candidate_name}" in COVER_LETTER_PROMPT
 
     def test_instructs_greeting(self):
         assert "Dear Hiring Manager" in COVER_LETTER_PROMPT
